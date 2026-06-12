@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Austral Detect' – Détection de Fuites à La Réunion</title>
+  <meta name="description" content="Austral Detect' – Détection de fuites non destructive à La Réunion. Technologie avancée, intervention rapide, rapport détaillé fourni pour vos assurances. Devis gratuit.">
+  <meta name="keywords" content="détection de fuite La Réunion, recherche de fuite non destructive, fuite eau Saint-Denis 974, caméra thermique, gaz traceur, rapport assurance fuite">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Variables ─── */
+    :root {
+      --n900: #061429;
+      --n800: #0a1f44;
+      --n700: #0e2a5c;
+      --n600: #123a78;
+      --b600: #1456c4;
+      --b500: #1d6fe0;
+      --b400: #3b8bf0;
+      --b300: #62a8f7;
+      --b200: #9cc8fb;
+      --b100: #d6e8ff;
+      --b50:  #eef5ff;
+      --cyan: #25c1e6;
+      --green: #2fcf6f;
+      --white: #ffffff;
+      --g50:  #f6f9fd;
+      --g100: #eef3f9;
+      --g200: #dce5f0;
+      --g400: #8ba0bb;
+      --g500: #5f7494;
+      --g700: #2e425f;
+      --g900: #0b1c33;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; }
+    body  { font-family: 'Inter', sans-serif; color: var(--g900); line-height: 1.65; overflow-x: hidden; }
+    a     { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+    .section   { padding: 5rem 1.5rem; }
+
+    /* ═══════════════════════════
+       NAVBAR
+    ═══════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      padding: 1rem 0; transition: background .3s, padding .3s, box-shadow .3s;
+    }
+    .nav.solid {
+      background: rgba(6, 20, 41, .96);
+      backdrop-filter: blur(12px);
+      padding: .7rem 0;
+      box-shadow: 0 4px 24px rgba(0,0,0,.35);
+    }
+    .nav__inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav__logo        { display: flex; align-items: center; gap: .75rem; }
+    .nav__logo-svg    { width: 46px; height: 46px; flex-shrink: 0; }
+    .nav__logo-text   { display: flex; flex-direction: column; }
+    .nav__logo-name   { font-size: 1.05rem; font-weight: 800; color: var(--white); letter-spacing: -.01em; line-height: 1.12; }
+    .nav__logo-name em { color: var(--b400); font-style: normal; }
+    .nav__logo-sub    { font-size: .58rem; font-weight: 600; color: var(--b300); text-transform: uppercase; letter-spacing: .18em; }
+
+    .nav__links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
+    .nav__links a { font-size: .875rem; font-weight: 500; color: rgba(255,255,255,.8); transition: color .2s; }
+    .nav__links a:hover { color: var(--b300); }
+    .nav__links .cta {
+      background: var(--b500); color: var(--white) !important;
+      padding: .45rem 1.2rem; border-radius: 6px; font-weight: 700;
+      transition: background .2s, transform .15s;
+    }
+    .nav__links .cta:hover { background: var(--b400); transform: translateY(-1px); }
+
+    .nav__burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .nav__burger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: transform .3s, opacity .3s; }
+    .nav__burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav__burger.open span:nth-child(2) { opacity: 0; }
+    .nav__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ═══════════════════════════
+       HERO
+    ═══════════════════════════ */
+    .hero {
+      min-height: 100vh; background: var(--n900);
+      position: relative; display: flex; align-items: center; overflow: hidden;
+    }
+    .hero__bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+    /* Concentric water ripples – écho du logo (goutte + ondes) */
+    .ripple {
+      position: absolute; border-radius: 50%;
+      border: 1.5px solid rgba(98,168,247,.18);
+      animation: rippleExpand var(--dur, 7s) ease-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes rippleExpand {
+      0%   { transform: scale(.3); opacity: 0; }
+      30%  { opacity: .7; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .ripple-set { position: absolute; top: 38%; right: 16%; width: 1px; height: 1px; }
+    .ripple-set .ripple { top: 50%; left: 50%; margin-top: -160px; margin-left: -160px; width: 320px; height: 320px; }
+
+    .hero__grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(98,168,247,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(98,168,247,.04) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 75%);
+    }
+    .hero__glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 60% at 70% 42%, rgba(20,86,196,.32) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 50% at 12% 75%, rgba(14,42,92,.5) 0%, transparent 55%);
+    }
+
+    .hero__content {
+      position: relative; z-index: 1;
+      max-width: 1160px; margin: 0 auto;
+      padding: 7.5rem 1.5rem 4rem;
+      display: grid; grid-template-columns: 1fr 430px; gap: 3.5rem; align-items: center;
+    }
+
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(20,86,196,.18); border: 1px solid rgba(98,168,247,.3);
+      border-radius: 100px; padding: .3rem 1rem;
+      font-size: .75rem; font-weight: 600; color: var(--b300); margin-bottom: 1.4rem;
+    }
+    .hero__badge::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--cyan); animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    .hero__title {
+      font-size: clamp(2rem, 3.7vw, 3.05rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.13; letter-spacing: -.03em; margin-bottom: 1.25rem;
+    }
+    .hero__title em { color: var(--b400); font-style: normal; }
+
+    .hero__desc { font-size: 1.05rem; color: rgba(255,255,255,.66); max-width: 500px; margin-bottom: 2rem; }
+
+    .hero__actions { display: flex; gap: .875rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .85rem 1.9rem; border-radius: 8px;
+      font-size: .95rem; font-weight: 700; transition: all .2s;
+    }
+    .btn--primary { background: var(--b500); color: var(--white); box-shadow: 0 4px 18px rgba(20,86,196,.5); }
+    .btn--primary:hover { background: var(--b400); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(20,86,196,.6); }
+    .btn--ghost   { background: rgba(255,255,255,.08); color: var(--white); border: 1px solid rgba(255,255,255,.2); }
+    .btn--ghost:hover { background: rgba(255,255,255,.16); }
+
+    /* Trust row */
+    .hero__trust { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; }
+    .trust-item { display: flex; align-items: center; gap: .55rem; }
+    .trust-item svg { width: 18px; height: 18px; color: var(--cyan); flex-shrink: 0; }
+    .trust-item span { font-size: .82rem; color: rgba(255,255,255,.62); font-weight: 500; }
+
+    /* Hero card */
+    .hero__card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px; padding: 2rem; backdrop-filter: blur(8px);
+    }
+    .hero__card-label { font-size: .65rem; font-weight: 600; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
+    .pill-list { display: flex; flex-direction: column; gap: .65rem; }
+    .pill {
+      display: flex; align-items: center; gap: .875rem;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px; padding: .8rem 1rem; transition: all .2s;
+    }
+    .pill:hover { background: rgba(20,86,196,.22); border-color: rgba(98,168,247,.3); }
+    .pill__ico {
+      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--b500), var(--cyan));
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .pill__name  { color: var(--white); font-size: .875rem; font-weight: 500; flex: 1; }
+    .pill__check { color: var(--b300); font-size: .85rem; }
+    .hero__card-foot {
+      margin-top: 1.25rem; padding-top: 1.1rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; gap: .65rem;
+    }
+    .dot-c   { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; }
+    .hero__card-foot span { font-size: .75rem; color: rgba(255,255,255,.5); }
+
+    /* ═══════════════════════════
+       SECTION COMMONS
+    ═══════════════════════════ */
+    .sec-label { font-size: .72rem; font-weight: 700; color: var(--b500); text-transform: uppercase; letter-spacing: .12em; margin-bottom: .6rem; }
+    .sec-title { font-size: clamp(1.55rem, 2.8vw, 2.3rem); font-weight: 900; color: var(--g900); letter-spacing: -.025em; line-height: 1.2; margin-bottom: .875rem; }
+    .sec-desc  { font-size: .95rem; color: var(--g500); max-width: 560px; }
+    .sec-head  { margin-bottom: 3rem; }
+
+    /* ═══════════════════════════
+       ATOUTS (bandeau)
+    ═══════════════════════════ */
+    .atouts { background: linear-gradient(135deg, var(--n700), var(--b600)); padding: 3.25rem 1.5rem; }
+    .atouts-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; }
+    .atout { text-align: center; }
+    .atout__ico {
+      width: 56px; height: 56px; margin: 0 auto 1rem;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    }
+    .atout__ico svg { width: 28px; height: 28px; color: var(--white); }
+    .atout__title { font-size: .95rem; font-weight: 800; color: var(--white); margin-bottom: .25rem; }
+    .atout__desc  { font-size: .78rem; color: rgba(255,255,255,.62); }
+
+    /* ═══════════════════════════
+       SERVICES
+    ═══════════════════════════ */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .svc-card {
+      background: var(--white); border: 1.5px solid var(--g200);
+      border-radius: 12px; padding: 1.75rem;
+      position: relative; overflow: hidden;
+      transition: border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .svc-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--b500), var(--cyan));
+      opacity: 0; transition: opacity .25s;
+    }
+    .svc-card:hover { border-color: var(--b200); box-shadow: 0 8px 32px rgba(20,86,196,.12); transform: translateY(-3px); }
+    .svc-card:hover::after { opacity: 1; }
+    .svc-ico {
+      width: 52px; height: 52px; background: var(--b50);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+    .svc-ico svg { width: 26px; height: 26px; color: var(--b500); }
+    .svc-title { font-size: 1rem; font-weight: 700; color: var(--g900); margin-bottom: .4rem; }
+    .svc-desc  { font-size: .84rem; color: var(--g500); line-height: 1.65; }
+
+    /* ═══════════════════════════
+       ASSURANCE highlight
+    ═══════════════════════════ */
+    .assurance { background: var(--g50); }
+    .assurance__box {
+      background: var(--white); border: 1.5px solid var(--g200);
+      border-radius: 18px; padding: 3rem; overflow: hidden;
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center;
+      position: relative;
+    }
+    .assurance__box::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,193,230,.1), transparent 70%);
+    }
+    .assurance .sec-label { color: var(--b500); }
+    .assurance h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 900; color: var(--g900); letter-spacing: -.025em; line-height: 1.2; margin-bottom: 1rem; }
+    .assurance p  { font-size: .92rem; color: var(--g500); margin-bottom: 1.5rem; }
+    .assurance__checks { display: flex; flex-direction: column; gap: .7rem; }
+    .acheck { display: flex; align-items: center; gap: .7rem; font-size: .88rem; font-weight: 600; color: var(--g700); }
+    .acheck svg { width: 20px; height: 20px; color: var(--green); flex-shrink: 0; }
+
+    .report-visual {
+      position: relative; z-index: 1;
+      background: linear-gradient(135deg, var(--n800), var(--n700));
+      border-radius: 14px; padding: 1.75rem; color: var(--white);
+      box-shadow: 0 18px 50px rgba(10,31,68,.3);
+    }
+    .report-visual__head { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.25rem; }
+    .report-visual__head svg { width: 22px; height: 22px; color: var(--cyan); }
+    .report-visual__head span { font-size: .8rem; font-weight: 700; letter-spacing: .02em; }
+    .report-line { height: 9px; border-radius: 5px; background: rgba(255,255,255,.12); margin-bottom: .65rem; }
+    .report-line.w90 { width: 90%; } .report-line.w70 { width: 70%; } .report-line.w80 { width: 80%; } .report-line.w50 { width: 50%; }
+    .report-line.hl { background: linear-gradient(90deg, var(--b400), var(--cyan)); width: 60%; }
+    .report-stamp {
+      margin-top: 1.25rem; display: inline-flex; align-items: center; gap: .4rem;
+      border: 1.5px solid var(--green); color: var(--green);
+      border-radius: 6px; padding: .25rem .7rem; font-size: .72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+
+    /* ═══════════════════════════
+       PROCESS
+    ═══════════════════════════ */
+    .process .sec-head { text-align: center; }
+    .process .sec-desc { margin: 0 auto; }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; position: relative; }
+    .steps::before {
+      content: ''; position: absolute; top: 28px; left: 12.5%; right: 12.5%;
+      height: 2px; background: linear-gradient(90deg, var(--b500), var(--cyan)); z-index: 0;
+    }
+    .step { text-align: center; position: relative; z-index: 1; }
+    .step__num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--b500); color: var(--white);
+      font-size: 1.2rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem; border: 3px solid var(--white); box-shadow: 0 0 0 4px var(--b100);
+    }
+    .step__title { font-size: .95rem; font-weight: 700; color: var(--g900); margin-bottom: .4rem; }
+    .step__desc  { font-size: .8rem; color: var(--g500); }
+
+    /* ═══════════════════════════
+       CONTACT
+    ═══════════════════════════ */
+    .contact { background: var(--g50); }
+    .contact__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4rem; align-items: start; }
+
+    .managers { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .manager {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--white); border: 1.5px solid var(--g200);
+      border-radius: 12px; padding: 1rem 1.25rem; transition: border-color .2s, box-shadow .2s;
+    }
+    .manager:hover { border-color: var(--b200); box-shadow: 0 6px 20px rgba(20,86,196,.08); }
+    .manager__avatar {
+      width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%;
+      background: linear-gradient(135deg, var(--b500), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 800; font-size: 1rem;
+    }
+    .manager__info { flex: 1; }
+    .manager__role { font-size: .62rem; color: var(--b500); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+    .manager__name { font-size: .92rem; font-weight: 700; color: var(--g900); }
+    .manager__phone { font-size: .92rem; font-weight: 800; color: var(--g900); transition: color .2s; white-space: nowrap; }
+    .manager__phone:hover { color: var(--b500); }
+
+    .contact-items { display: flex; flex-direction: column; gap: 1.1rem; margin-top: 1.5rem; }
+    .ci { display: flex; align-items: center; gap: 1rem; }
+    .ci__ico { width: 42px; height: 42px; flex-shrink: 0; background: var(--b50); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .ci__ico svg { width: 20px; height: 20px; color: var(--b500); }
+    .ci__lbl { font-size: .62rem; color: var(--g400); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+    .ci__val { font-size: .9rem; font-weight: 700; color: var(--g900); }
+    .ci__val a { color: var(--g900); transition: color .2s; }
+    .ci__val a:hover { color: var(--b500); }
+
+    .form-box { background: var(--white); border: 1.5px solid var(--g200); border-radius: 16px; padding: 2.25rem; }
+    .form-box__title    { font-size: 1.1rem; font-weight: 800; color: var(--g900); margin-bottom: .3rem; }
+    .form-box__subtitle { font-size: .82rem; color: var(--g500); margin-bottom: 1.75rem; }
+    .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { margin-bottom: 1rem; }
+    .fg label { display: block; font-size: .75rem; font-weight: 700; color: var(--g700); margin-bottom: .4rem; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: .75rem 1rem;
+      border: 1.5px solid var(--g200); border-radius: 8px;
+      font-size: .875rem; font-family: inherit; color: var(--g900);
+      background: var(--white); outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--b500); box-shadow: 0 0 0 3px rgba(20,86,196,.1); }
+    .fg textarea { height: 105px; resize: vertical; }
+    .form-submit {
+      width: 100%; padding: .9rem;
+      background: var(--b500); color: var(--white);
+      border: none; border-radius: 8px;
+      font-size: 1rem; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .form-submit:hover { background: var(--b400); transform: translateY(-1px); }
+    .form-note { text-align: center; font-size: .72rem; color: var(--g400); margin-top: .75rem; }
+    .form-success { display: none; text-align: center; padding: 3rem 1rem; }
+    .form-success__ico { width: 64px; height: 64px; margin: 0 auto 1rem; color: var(--green); }
+    .form-success h3   { font-size: 1.15rem; font-weight: 800; color: var(--g900); margin-bottom: .5rem; }
+    .form-success p    { font-size: .875rem; color: var(--g500); }
+
+    /* ═══════════════════════════
+       CTA BAND
+    ═══════════════════════════ */
+    .cta-band { background: linear-gradient(135deg, var(--n800) 0%, var(--b600) 100%); padding: 4rem 1.5rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-band::before, .cta-band::after {
+      content: ''; position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.08);
+    }
+    .cta-band::before { width: 300px; height: 300px; top: -120px; left: -60px; }
+    .cta-band::after  { width: 200px; height: 200px; bottom: -90px; right: 10%; }
+    .cta-band > * { position: relative; z-index: 1; }
+    .cta-band h2 { font-size: clamp(1.5rem,3vw,2.1rem); font-weight: 900; color: var(--white); letter-spacing: -.02em; margin-bottom: .75rem; }
+    .cta-band p  { font-size: 1rem; color: rgba(255,255,255,.72); margin-bottom: 2rem; }
+    .cta-band__btns { display: flex; gap: .875rem; justify-content: center; flex-wrap: wrap; }
+    .btn--white  { background: var(--white); color: var(--b600); font-weight: 800; padding: .9rem 2rem; border-radius: 8px; display: inline-flex; align-items: center; gap: .5rem; transition: transform .2s, box-shadow .2s; }
+    .btn--white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+    .btn--outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.35); font-weight: 700; padding: .9rem 2rem; border-radius: 8px; display: inline-flex; align-items: center; gap: .5rem; transition: background .2s; }
+    .btn--outline:hover { background: rgba(255,255,255,.1); }
+
+    /* ═══════════════════════════
+       FOOTER
+    ═══════════════════════════ */
+    footer { background: var(--n900); padding: 2rem 1.5rem; }
+    .footer__inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer__brand { display: flex; align-items: center; gap: .75rem; }
+    .footer__name  { font-size: .9rem; font-weight: 700; color: var(--white); }
+    .footer__addr  { font-size: .75rem; color: rgba(255,255,255,.4); }
+    .footer__copy  { font-size: .75rem; color: rgba(255,255,255,.4); text-align: center; }
+    .footer__links { display: flex; gap: 1.5rem; }
+    .footer__links a { font-size: .78rem; color: rgba(255,255,255,.45); transition: color .2s; }
+    .footer__links a:hover { color: var(--b300); }
+
+    /* ═══════════════════════════
+       RESPONSIVE
+    ═══════════════════════════ */
+    @media (max-width: 1024px) {
+      .atouts-grid   { grid-template-columns: repeat(2,1fr); gap: 2rem 1.5rem; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .assurance__box { grid-template-columns: 1fr; gap: 2rem; }
+      .steps { grid-template-columns: repeat(2,1fr); }
+      .steps::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav__links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--n900); flex-direction: column;
+        padding: 1.25rem 1.5rem; gap: .875rem;
+        border-top: 1px solid rgba(255,255,255,.1);
+      }
+      .nav__links.open { display: flex; }
+      .nav__burger { display: flex; }
+      .hero__content { grid-template-columns: 1fr; text-align: center; padding: 6.5rem 1.5rem 3rem; }
+      .hero__desc    { margin: 0 auto 2rem; }
+      .hero__actions, .hero__trust { justify-content: center; }
+      .services-grid { grid-template-columns: 1fr; }
+      .contact__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row2     { grid-template-columns: 1fr; }
+      .footer__inner { flex-direction: column; text-align: center; }
+      .footer__links { justify-content: center; }
+      .assurance__box { padding: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .atouts-grid { grid-template-columns: 1fr; }
+      .steps       { grid-template-columns: 1fr; }
+      .manager__phone { font-size: .85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#accueil" class="nav__logo" aria-label="Austral Detect'">
+        <!-- Logo provisoire (loupe + maison + goutte) – à remplacer par le PNG officiel -->
+        <svg class="nav__logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#0a1f44"/>
+          <circle cx="20" cy="20" r="14.5" fill="#eef5ff"/>
+          <!-- Maison -->
+          <path d="M11 22 L20 14 L29 22" stroke="#1456c4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.5 21 L13.5 28 L26.5 28 L26.5 21" stroke="#1456c4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Goutte -->
+          <path d="M20 17 C16.5 21 16 23.5 16 25 C16 27.2 17.8 29 20 29 C22.2 29 24 27.2 24 25 C24 23.5 23.5 21 20 17 Z" fill="#1d6fe0"/>
+          <path d="M20 17 C18.3 19 18 20.6 18 22" stroke="#9cc8fb" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- Manche de loupe -->
+          <line x1="31" y1="31" x2="40" y2="40" stroke="#0a1f44" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="31" y1="31" x2="40" y2="40" stroke="#2e425f" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">Austral <em>Detect'</em></span>
+          <span class="nav__logo-sub">Détection de fuites</span>
+        </div>
+      </a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#assurance">Assurances</a></li>
+        <li><a href="#processus">Méthode</a></li>
+        <li><a href="#contact" class="cta">Devis gratuit</a></li>
+      </ul>
+
+      <button class="nav__burger" id="burger" aria-label="Menu" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="accueil">
+    <div class="hero__bg">
+      <div class="hero__grid-lines"></div>
+      <div class="ripple-set">
+        <div class="ripple" style="--dur:7s;--delay:0s;"></div>
+        <div class="ripple" style="--dur:7s;--delay:1.75s;"></div>
+        <div class="ripple" style="--dur:7s;--delay:3.5s;"></div>
+        <div class="ripple" style="--dur:7s;--delay:5.25s;"></div>
+      </div>
+      <div class="hero__glow"></div>
+    </div>
+
+    <div class="hero__content">
+      <!-- Left -->
+      <div>
+        <div class="hero__badge">Détection de fuites · La Réunion</div>
+        <h1 class="hero__title">
+          La technologie au service<br>de votre <em>tranquillité</em>
+        </h1>
+        <p class="hero__desc">
+          Austral Detect' localise vos fuites d'eau avec précision, <strong style="color:var(--b300)">sans casse ni destruction</strong>. Diagnostic fiable, intervention rapide et rapport détaillé fourni pour vos assurances.
+        </p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary">
+            Devis gratuit
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="tel:+262693925559" class="btn btn--ghost">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.43a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.1 17.9l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            06 93 92 55 59
+          </a>
+        </div>
+        <div class="hero__trust">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>100% non destructif</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Rapport pour assurance</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Intervention rapide</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right card -->
+      <div class="hero__card">
+        <p class="hero__card-label">Nos technologies</p>
+        <div class="pill-list">
+          <div class="pill"><div class="pill__ico">🎯</div><span class="pill__name">Recherche de fuites</span><span class="pill__check">✓</span></div>
+          <div class="pill"><div class="pill__ico">📡</div><span class="pill__name">Technologie avancée</span><span class="pill__check">✓</span></div>
+          <div class="pill"><div class="pill__ico">🛡️</div><span class="pill__name">Méthode non destructive</span><span class="pill__check">✓</span></div>
+          <div class="pill"><div class="pill__ico">⚡</div><span class="pill__name">Intervention rapide</span><span class="pill__check">✓</span></div>
+        </div>
+        <div class="hero__card-foot">
+          <div class="dot-c"></div>
+          <span>Devis gratuit · Rapport détaillé · Toute l'île</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ ATOUTS ══════════════ -->
+  <div class="atouts">
+    <div class="container">
+      <div class="atouts-grid">
+        <div class="atout">
+          <div class="atout__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="3" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21" y2="12"/></svg></div>
+          <div class="atout__title">Recherche de fuites</div>
+          <div class="atout__desc">Localisation précise au millimètre</div>
+        </div>
+        <div class="atout">
+          <div class="atout__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2 7 4-14 2 7h4"/></svg></div>
+          <div class="atout__title">Technologie avancée</div>
+          <div class="atout__desc">Caméra thermique, gaz traceur, acoustique</div>
+        </div>
+        <div class="atout">
+          <div class="atout__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div class="atout__title">Non destructif</div>
+          <div class="atout__desc">Aucune casse inutile, vos sols préservés</div>
+        </div>
+        <div class="atout">
+          <div class="atout__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></div>
+          <div class="atout__title">Intervention rapide</div>
+          <div class="atout__desc">Sur toute l'île, dans les meilleurs délais</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════ SERVICES ══════════════ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label">Nos prestations</p>
+        <h2 class="sec-title">Une fuite ? On la trouve,<br>sans tout casser</h2>
+        <p class="sec-desc">Grâce à des équipements de pointe, nous détectons l'origine exacte de vos fuites avant toute intervention. Vous économisez du temps, de l'argent et vos finitions.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg></div>
+          <h3 class="svc-title">Fuite d'eau encastrée</h3>
+          <p class="svc-desc">Détection de fuites sur canalisations encastrées dans les murs, sols et dalles, sans démolition préalable.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><circle cx="8" cy="14" r="1.5"/></svg></div>
+          <h3 class="svc-title">Recherche par caméra thermique</h3>
+          <p class="svc-desc">Imagerie infrarouge pour visualiser les écarts de température et localiser l'humidité invisible à l'œil nu.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3 class="svc-title">Gaz traceur & acoustique</h3>
+          <p class="svc-desc">Injection de gaz traceur et écoute électro-acoustique pour pinpointer les fuites les plus difficiles d'accès.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3 class="svc-title">Infiltration & humidité</h3>
+          <p class="svc-desc">Diagnostic des infiltrations, remontées d'humidité et zones de condensation dans votre habitation.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a5 5 0 01-2-9.5A5.5 5.5 0 0116.5 8 4.5 4.5 0 0117 17H7z"/></svg></div>
+          <h3 class="svc-title">Piscine & réseaux enterrés</h3>
+          <p class="svc-desc">Recherche de fuites sur piscines, bassins, arrosage et réseaux enterrés extérieurs.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13l2 2 4-4"/></svg></div>
+          <h3 class="svc-title">Rapport détaillé d'expertise</h3>
+          <p class="svc-desc">Compte-rendu complet avec photos et localisation, recevable par votre assurance pour la prise en charge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ ASSURANCE ══════════════ -->
+  <section class="section assurance" id="assurance">
+    <div class="container">
+      <div class="assurance__box">
+        <div>
+          <p class="sec-label">Dégât des eaux</p>
+          <h2>Un rapport recevable par votre assurance</h2>
+          <p>Chaque intervention donne lieu à un rapport d'expertise détaillé : localisation exacte de la fuite, photos, méthode employée et conclusions. Un document clé pour accélérer la prise en charge de votre sinistre.</p>
+          <div class="assurance__checks">
+            <div class="acheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Photos et localisation précise du sinistre</div>
+            <div class="acheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Méthode de détection documentée</div>
+            <div class="acheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Document recevable par votre assureur</div>
+          </div>
+        </div>
+        <div class="report-visual">
+          <div class="report-visual__head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+            <span>Rapport d'expertise — Austral Detect'</span>
+          </div>
+          <div class="report-line w90"></div>
+          <div class="report-line w70"></div>
+          <div class="report-line hl"></div>
+          <div class="report-line w80"></div>
+          <div class="report-line w50"></div>
+          <div class="report-stamp">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Pour assurance
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ PROCESS ══════════════ -->
+  <section class="section process" id="processus">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label">Notre méthode</p>
+        <h2 class="sec-title">De l'appel au rapport, en 4 étapes</h2>
+        <p class="sec-desc">Une approche rigoureuse et transparente pour localiser votre fuite et vous fournir tous les éléments nécessaires.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <h3 class="step__title">Prise de contact</h3>
+          <p class="step__desc">Vous nous décrivez le problème par téléphone ou via le formulaire.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <h3 class="step__title">Diagnostic sur place</h3>
+          <p class="step__desc">Nous intervenons avec notre matériel de détection non destructif.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <h3 class="step__title">Localisation précise</h3>
+          <p class="step__desc">La fuite est identifiée au millimètre, sans casse inutile.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">4</div>
+          <h3 class="step__title">Rapport détaillé</h3>
+          <p class="step__desc">Vous recevez un compte-rendu complet, recevable par l'assurance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ CONTACT ══════════════ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+
+        <div>
+          <p class="sec-label">Contact</p>
+          <h2 class="sec-title" style="font-size:clamp(1.4rem,2.4vw,2rem);">Une fuite suspectée ?<br>Parlons-en</h2>
+          <p style="color:var(--g500); font-size:.9rem; margin-top:.75rem; max-width:400px;">
+            Contactez directement l'un de nos gérants ou remplissez le formulaire : nous vous répondons rapidement.
+          </p>
+
+          <div class="managers">
+            <div class="manager">
+              <div class="manager__avatar">PB</div>
+              <div class="manager__info">
+                <div class="manager__role">Gérant associé</div>
+                <div class="manager__name">Pierre Bobin</div>
+              </div>
+              <a href="tel:+262693925559" class="manager__phone">06 93 92 55 59</a>
+            </div>
+            <div class="manager">
+              <div class="manager__avatar">DB</div>
+              <div class="manager__info">
+                <div class="manager__role">Gérant associé</div>
+                <div class="manager__name">Djawad Badouraly</div>
+              </div>
+              <a href="tel:+262693818791" class="manager__phone">06 93 81 87 91</a>
+            </div>
+          </div>
+
+          <div class="contact-items">
+            <div class="ci">
+              <div class="ci__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <div class="ci__lbl">Adresse</div>
+                <div class="ci__val">13 allée Bonnier, 97400 Saint-Denis</div>
+              </div>
+            </div>
+            <div class="ci">
+              <div class="ci__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div>
+              <div>
+                <div class="ci__lbl">Email</div>
+                <div class="ci__val"><a href="mailto:australdetect@gmail.com">australdetect@gmail.com</a></div>
+              </div>
+            </div>
+            <div class="ci">
+              <div class="ci__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <div>
+                <div class="ci__lbl">Zone d'intervention</div>
+                <div class="ci__val">Toute l'île de La Réunion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-box" id="formBox">
+          <h3 class="form-box__title">Demande de devis gratuit</h3>
+          <p class="form-box__subtitle">Réponse rapide &nbsp;·&nbsp; 100% gratuit &amp; sans engagement</p>
+
+          <div id="formContent">
+            <div class="form-row2">
+              <div class="fg">
+                <label for="fname">Prénom &amp; Nom *</label>
+                <input type="text" id="fname" name="fname" placeholder="Jean Dupont" required>
+              </div>
+              <div class="fg">
+                <label for="fphone">Téléphone *</label>
+                <input type="tel" id="fphone" name="fphone" placeholder="0693 XX XX XX" required>
+              </div>
+            </div>
+            <div class="fg">
+              <label for="femail">Email</label>
+              <input type="email" id="femail" name="femail" placeholder="votre@email.com">
+            </div>
+            <div class="fg">
+              <label for="fservice">Type de recherche *</label>
+              <select id="fservice" name="fservice" required>
+                <option value="" disabled selected>Sélectionnez un service</option>
+                <option value="fuite-eau">Fuite d'eau encastrée</option>
+                <option value="thermique">Recherche par caméra thermique</option>
+                <option value="gaz-acoustique">Gaz traceur / acoustique</option>
+                <option value="infiltration">Infiltration & humidité</option>
+                <option value="piscine">Piscine / réseaux enterrés</option>
+                <option value="assurance">Rapport pour assurance</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="fmsg">Décrivez votre situation</label>
+              <textarea id="fmsg" name="fmsg" placeholder="Traces d'humidité, surconsommation d'eau, localisation présumée, votre commune…"></textarea>
+            </div>
+            <button type="button" class="form-submit" onclick="submitForm()">
+              Envoyer ma demande →
+            </button>
+            <p class="form-note">En soumettant ce formulaire, vous acceptez d'être recontacté par Austral Detect'.</p>
+          </div>
+
+          <div class="form-success" id="formSuccess">
+            <svg class="form-success__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            <h3>Demande envoyée !</h3>
+            <p>Merci pour votre message. L'un de nos gérants vous recontactera rapidement pour votre devis gratuit.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ CTA BAND ══════════════ -->
+  <div class="cta-band">
+    <div class="container">
+      <h2>Ne laissez pas une fuite s'aggraver</h2>
+      <p>Un diagnostic rapide et précis, c'est moins de dégâts et une assurance facilitée.</p>
+      <div class="cta-band__btns">
+        <a href="tel:+262693925559" class="btn--white">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.43a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.1 17.9l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Pierre · 06 93 92 55 59
+        </a>
+        <a href="tel:+262693818791" class="btn--outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.43a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.1 17.9l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Djawad · 06 93 81 87 91
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#123a78"/>
+          <circle cx="20" cy="20" r="14.5" fill="#eef5ff"/>
+          <path d="M11 22 L20 14 L29 22" stroke="#1456c4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.5 21 L13.5 28 L26.5 28 L26.5 21" stroke="#1456c4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 17 C16.5 21 16 23.5 16 25 C16 27.2 17.8 29 20 29 C22.2 29 24 27.2 24 25 C24 23.5 23.5 21 20 17 Z" fill="#1d6fe0"/>
+          <line x1="31" y1="31" x2="40" y2="40" stroke="#0a1f44" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="footer__name">Austral Detect'</div>
+          <div class="footer__addr">13 allée Bonnier · Saint-Denis 97400 · La Réunion</div>
+        </div>
+      </div>
+      <p class="footer__copy">© 2026 Austral Detect' · Détection de fuites · Tous droits réservés</p>
+      <div class="footer__links">
+        <a href="tel:+262693925559">06 93 92 55 59</a>
+        <a href="mailto:australdetect@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════ JS ══════════════ -->
+  <script>
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function () { nav.classList.toggle('solid', window.scrollY > 60); }, { passive: true });
+
+    function toggleNav() {
+      var links  = document.getElementById('navLinks');
+      var burger = document.getElementById('burger');
+      var open   = links.classList.toggle('open');
+      burger.classList.toggle('open', open);
+    }
+    document.querySelectorAll('.nav__links a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.getElementById('navLinks').classList.remove('open');
+        document.getElementById('burger').classList.remove('open');
+      });
+    });
+
+    function submitForm() {
+      var name    = document.getElementById('fname').value.trim();
+      var phone   = document.getElementById('fphone').value.trim();
+      var service = document.getElementById('fservice').value;
+      if (!name || !phone || !service) {
+        [['fname',name],['fphone',phone],['fservice',service]].forEach(function(p){
+          var el = document.getElementById(p[0]);
+          if (!p[1]) { el.style.borderColor='#ef4444'; el.addEventListener('input', function(){ el.style.borderColor=''; },{once:true}); }
+        });
+        return;
+      }
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
